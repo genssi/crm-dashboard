@@ -58,7 +58,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({ task }) => {
                         onClick={() => updateTaskStatus(task.id, nextStatus)}
                         className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1.5 rounded-lg transition-colors duration-150"
                     >
-                        {task.status === "todo" ? "in-progress" : "done"}
+                        {task.status === "todo" ? "В работу →" : "Готово ✓"}
                     </button>
                 )}
             </div>
