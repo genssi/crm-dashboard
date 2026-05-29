@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 export interface Task {
     id: string;
@@ -17,38 +18,45 @@ interface TaskState {
     ) => void;
 }
 
-export const useTaskStore = create<TaskState>((set) => ({
-    tasks: [
+export const useTaskStore = create<TaskState>()(
+  persist(
+    (set) => ({
+      tasks: [
         {
-            id: "1",
-            title: "Zustand",
-            description: "Базовый концепт стейт-менеджмента",
-            status: "in-progress",
+          id: "1",
+          title: "Zustand",
+          description: "базовый концепт стейт-менеджмента",
+          status: "in-progress",
         },
-    ],
+      ],
 
-    // Функция для добавления задачи
-    addTask: (title, description) =>
+      addTask: (title, description) =>
         set((state) => ({
-            tasks: [
-                ...state.tasks,
-                {
-                    id: crypto.randomUUID(),
-                    title,
-                    description,
-                    status: "todo",
-                },
-            ],
+          tasks: [
+            ...state.tasks,
+            {
+              id: crypto.randomUUID(),
+              title,
+              description,
+              status: "todo",
+            },
+          ],
         })),
 
-    // Функция для удаления задачи
-    deleteTask: (id) =>
+      deleteTask: (id) =>
         set((state) => ({
-            tasks: state.tasks.filter((task) => task.id !== id),
+          tasks: state.tasks.filter((task) => task.id !== id),
         })),
-    // Функция обновления статуса задачи
-    updateTaskStatus: (id, status) =>
+
+      updateTaskStatus: (id, status) =>
         set((state) => ({
-            tasks: state.tasks.map((task) => task.id === id ? {...task, status} : task),
+          tasks: state.tasks.map((task) =>
+            task.id === id ? { ...task, status } : task
+          ),
         })),
-}));
+    }),
+    {
+      name: "core-crm-tasks", // Уникальный ключ, под которым доска будет сохраняться в LocalStorage браузера
+    }
+  )
+);
