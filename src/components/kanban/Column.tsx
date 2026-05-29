@@ -1,7 +1,6 @@
 import React from "react";
 import { TaskCard } from "./TaskCard";
 import { useTaskStore } from "../../store/useTaskStore";
-import { useShallow } from "zustand/shallow";
 import { Droppable } from "@hello-pangea/dnd";
 
 interface ColumnProps {
@@ -10,51 +9,64 @@ interface ColumnProps {
 }
 
 export const Column: React.FC<ColumnProps> = ({ title, status }) => {
-    const tasks = useTaskStore(
-        useShallow((state) =>
-            state.tasks.filter((task) => task.status === status),
-        ),
-    );
+    const allTasks = useTaskStore((state) => state.tasks);
+    const darkMode = useTaskStore((state) => state.darkMode);
 
-    const statusStyles = {
-        todo: {
-            bg: "bg-gray-200/60",
-            text: "text-gray-700",
-            badge: "bg-gray-300 text-gray-800",
-        },
+    const tasks = allTasks.filter((task) => task.status === status);
+
+    const lightStyles = {
+        todo: { bg: "bg-gray-200/60", badge: "bg-gray-300 text-gray-800" },
         "in-progress": {
             bg: "bg-amber-100",
-            text: "text-amber-800",
             badge: "bg-amber-200 text-amber-900",
         },
         done: {
             bg: "bg-emerald-100",
-            text: "text-emerald-800",
             badge: "bg-emerald-200 text-emerald-950",
         },
     };
 
+    // стили для темной темы
+    const darkStyles = {
+        todo: { bg: "bg-[#121b2c]", badge: "bg-gray-800 text-gray-400" },
+        "in-progress": {
+            bg: "bg-amber-950/20",
+            badge: "bg-amber-950/60 text-amber-400",
+        },
+        done: {
+            bg: "bg-emerald-950/20",
+            badge: "bg-emerald-950/60 text-emerald-400",
+        },
+    };
+
+    const currentStyle = darkMode ? darkStyles[status] : lightStyles[status];
+
     return (
-        <div className="flex flex-col bg-gray-50/50 rounded-2xl p-4 border border-gray-200/60 min-w-[300px] flex-1 min-h-[550px]">
+        <div
+            className={`flex flex-col rounded-2xl p-4 border min-w-[300px] flex-1 min-h-[550px] transition-colors duration-200 ${currentStyle.bg} ${
+                darkMode ? "border-gray-800" : "border-gray-200/60"
+            }`}
+        >
             {/* Шапка колонки */}
             <div className="flex items-center justify-between mb-4 px-1">
                 <div className="flex items-center gap-2">
                     <span
                         className={`w-2.5 h-2.5 rounded-full ${status === "todo" ? "bg-gray-400" : status === "in-progress" ? "bg-amber-500" : "bg-emerald-500"}`}
                     />
-                    <h3 className="font-bold text-gray-700 text-base">
+                    <h3
+                        className={`font-bold text-base ${darkMode ? "text-gray-300" : "text-gray-700"}`}
+                    >
                         {title}
                     </h3>
                 </div>
                 <span
-                    className={`text-xs font-bold px-2 py-0.5 rounded-full ${statusStyles[status].badge}`}
+                    className={`text-xs font-bold px-2 py-0.5 rounded-full transition-colors duration-200 ${currentStyle.badge}`}
                 >
                     {tasks.length}
                 </span>
             </div>
 
-            {/* Обертка Droppable — зона, куда можно сбрасывать карточки */}
-            {/* droppableId должен строго соответствовать статусу колонки */}
+            {/* Зона сброса карточек */}
             <Droppable droppableId={status}>
                 {(provided, snapshot) => (
                     <div
@@ -62,12 +74,20 @@ export const Column: React.FC<ColumnProps> = ({ title, status }) => {
                         {...provided.droppableProps}
                         className={`flex flex-col gap-3 overflow-y-auto max-h-[calc(100vh-280px)] pr-1 flex-1 rounded-xl transition-colors duration-200 pb-4 ${
                             snapshot.isDraggingOver
-                                ? "bg-indigo-50/30 border-2 border-dashed border-indigo-200/50 p-2"
+                                ? darkMode
+                                    ? "bg-indigo-500/5 border-2 border-dashed border-indigo-500/20 p-2"
+                                    : "bg-indigo-50/50 border-2 border-dashed border-indigo-200/60 p-2"
                                 : ""
                         }`}
                     >
                         {tasks.length === 0 ? (
-                            <div className="flex flex-col items-center justify-center py-12 px-4 border-2 border-dashed border-gray-200 rounded-xl bg-white/50 my-auto">
+                            <div
+                                className={`flex flex-col items-center justify-center py-12 px-4 border-2 border-dashed rounded-xl my-auto transition-colors duration-200 ${
+                                    darkMode
+                                        ? "border-gray-800 bg-[#162235]/30"
+                                        : "border-gray-200/60 bg-white/50"
+                                }`}
+                            >
                                 <span className="text-gray-400 text-sm font-medium">
                                     Нет задач
                                 </span>

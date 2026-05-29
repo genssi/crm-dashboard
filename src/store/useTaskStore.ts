@@ -10,6 +10,8 @@ export interface Task {
 
 interface TaskState {
     tasks: Task[];
+    darkMode: boolean;
+    toggleDarkMode: () => void;
     addTask: (title: string, description: string) => void;
     deleteTask: (id: string) => void;
     updateTaskStatus: (
@@ -29,6 +31,8 @@ export const useTaskStore = create<TaskState>()(
           status: "in-progress",
         },
       ],
+      darkMode: false,
+      toggleDarkMode: () => set((state) => ({ darkMode: !state.darkMode })),
 
       addTask: (title, description) =>
         set((state) => ({
