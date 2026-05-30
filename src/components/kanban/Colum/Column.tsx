@@ -1,6 +1,6 @@
 import React from "react";
-import { TaskCard } from "./TaskCard";
-import { useTaskStore } from "../../store/useTaskStore";
+import { TaskCard } from "../Task/TaskCard";
+import { useTaskStore } from "../../../store/useTaskStore";
 import { Droppable } from "@hello-pangea/dnd";
 
 interface ColumnProps {

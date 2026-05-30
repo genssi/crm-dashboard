@@ -1,6 +1,6 @@
 import React from "react";
-import { useTaskStore } from "../../store/useTaskStore";
-import type { Task } from "../../store/useTaskStore";
+import { useTaskStore } from "../../../store/useTaskStore";
+import type { Task } from "../../../store/useTaskStore";
 import { Draggable } from "@hello-pangea/dnd";
 
 interface TaskCardProps {

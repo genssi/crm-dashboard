@@ -1,4 +1,4 @@
-import { Board } from "./components/kanban/Board";
+import { Board } from "./components/kanban/Board/Board";
 import { useTaskStore } from "./store/useTaskStore";
 
 function App() {
@@ -76,7 +76,7 @@ function App() {
                             }`}
                         >
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                                Beta v.1.1
+                            Beta v.1.1
                         </span>
                     </div>
                 </div>
