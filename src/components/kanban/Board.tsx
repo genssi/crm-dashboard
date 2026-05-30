@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Column } from "./Column";
 import { useTaskStore } from "../../store/useTaskStore";
+import type { TaskPriority } from "../../store/useTaskStore";
 import { DragDropContext } from "@hello-pangea/dnd";
 import type { DropResult } from "@hello-pangea/dnd";
 
@@ -13,6 +14,9 @@ export const Board: React.FC = () => {
     const [description, setDescription] = useState("");
     const [isOpen, setIsOpen] = useState(false);
 
+    const [priority, setPriority] = useState<TaskPriority>("medium");
+    const [dueDate, setDueDate] = useState("");
+
     // Табы включаются только на экранах меньше md (768px)
     const [activeTab, setActiveTab] = useState<"todo" | "in-progress" | "done">(
         "todo",
@@ -22,9 +26,11 @@ export const Board: React.FC = () => {
         e.preventDefault();
         if (!title.trim()) return;
 
-        addTask(title, description);
+        addTask(title, description, priority, dueDate);
         setTitle("");
         setDescription("");
+        setPriority("medium");
+        setDueDate("");
         setIsOpen(false);
     };
 
@@ -104,6 +110,7 @@ export const Board: React.FC = () => {
                             Новая задача
                         </h3>
 
+                        {/* Поле: Название */}
                         <div className="flex flex-col gap-1.5">
                             <label
                                 className={`text-[10px] sm:text-xs font-semibold uppercase tracking-wider ${darkMode ? "text-gray-500" : "text-gray-400"}`}
@@ -124,6 +131,7 @@ export const Board: React.FC = () => {
                             />
                         </div>
 
+                        {/* Поле: Описание */}
                         <div className="flex flex-col gap-1.5">
                             <label
                                 className={`text-[10px] sm:text-xs font-semibold uppercase tracking-wider ${darkMode ? "text-gray-500" : "text-gray-400"}`}
@@ -143,6 +151,71 @@ export const Board: React.FC = () => {
                             />
                         </div>
 
+                        {/* Блок параметров: Приоритет и Дедлайн */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            
+                            {/* Выбор приоритета */}
+                            <div className="flex flex-col gap-1.5">
+                                <label className={`text-[10px] sm:text-xs font-semibold uppercase tracking-wider ${darkMode ? "text-gray-500" : "text-gray-400"}`}>
+                                    Приоритет
+                                </label>
+                                <div className="flex gap-2">
+                                    <button
+                                        type="button"
+                                        onClick={() => setPriority("low")}
+                                        className={`flex-1 py-2 text-xs font-bold rounded-xl border transition-all ${
+                                            priority === "low"
+                                                ? "bg-emerald-500/10 border-emerald-500 text-emerald-500 font-extrabold ring-1 ring-emerald-500/30"
+                                                : (darkMode ? "border-gray-800 text-gray-400 bg-gray-900/30 hover:border-gray-700" : "border-gray-200 text-gray-500 bg-gray-50 hover:bg-gray-100")
+                                        }`}
+                                    >
+                                        Низкий
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setPriority("medium")}
+                                        className={`flex-1 py-2 text-xs font-bold rounded-xl border transition-all ${
+                                            priority === "medium"
+                                                ? "bg-amber-500/10 border-amber-500 text-amber-500 font-extrabold ring-1 ring-amber-500/30"
+                                                : (darkMode ? "border-gray-800 text-gray-400 bg-gray-900/30 hover:border-gray-700" : "border-gray-200 text-gray-500 bg-gray-50 hover:bg-gray-100")
+                                        }`}
+                                    >
+                                        Средний
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setPriority("high")}
+                                        className={`flex-1 py-2 text-xs font-bold rounded-xl border transition-all ${
+                                            priority === "high"
+                                                ? "bg-red-500/10 border-red-500 text-red-500 font-extrabold ring-1 ring-red-500/30"
+                                                : (darkMode ? "border-gray-800 text-gray-400 bg-gray-900/30 hover:border-gray-700" : "border-gray-200 text-gray-500 bg-gray-50 hover:bg-gray-100")
+                                        }`}
+                                    >
+                                        Высокий
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Выбор дедлайна */}
+                            <div className="flex flex-col gap-1.5">
+                                <label className={`text-[10px] sm:text-xs font-semibold uppercase tracking-wider ${darkMode ? "text-gray-500" : "text-gray-400"}`}>
+                                    Дедлайн
+                                </label>
+                                <input
+                                    type="date"
+                                    value={dueDate}
+                                    onChange={(e) => setDueDate(e.target.value)}
+                                    className={`w-full px-4 py-2 border rounded-xl text-xs sm:text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 ${
+                                        darkMode
+                                            ? "bg-[#0b0f19] border-gray-800 text-gray-100"
+                                            : "bg-white border-gray-200 text-gray-900"
+                                    }`}
+                                    style={{ colorScheme: darkMode ? 'dark' : 'light' }}
+                                />
+                            </div>
+                        </div>
+
+                        {/* Кнопки управления формой */}
                         <div className="flex items-center justify-end gap-3 pt-2">
                             <button
                                 type="button"
@@ -160,6 +233,8 @@ export const Board: React.FC = () => {
                         </div>
                     </form>
                 )}
+
+                {/* Табы мобильной версии */}
                 <div
                     className={`flex md:hidden p-1 rounded-xl border transition-colors duration-200 ${
                         darkMode
@@ -204,6 +279,8 @@ export const Board: React.FC = () => {
                         Готово
                     </button>
                 </div>
+
+                {/* Сетка колонок */}
                 <div className="flex flex-col md:flex-row gap-5 items-start overflow-x-auto pb-4">
                     <div
                         className={`w-full md:w-auto md:flex-1 md:block ${activeTab === "todo" ? "block" : "hidden"}`}

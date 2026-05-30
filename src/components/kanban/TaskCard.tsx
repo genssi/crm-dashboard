@@ -13,6 +13,38 @@ export const TaskCard: React.FC<TaskCardProps> = ({ task, index }) => {
     const updateTaskStatus = useTaskStore((state) => state.updateTaskStatus);
     const darkMode = useTaskStore((state) => state.darkMode);
 
+    // хелпер для рендеринга стилей приоритета
+    const getPriorityStyles = (priority: "low" | "medium" | "high") => {
+        const styles = {
+            low: darkMode
+                ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                : "bg-emerald-50 text-emerald-700 border-emerald-200",
+            medium: darkMode
+                ? "bg-amber-500/10 text-amber-400 border-amber-500/20"
+                : "bg-amber-50 text-amber-700 border-amber-200",
+            high: darkMode
+                ? "bg-red-500/10 text-red-400 border-red-500/20"
+                : "bg-red-50 text-red-700 border-red-200",
+        };
+        const labels = { low: "Низкий", medium: "Средний", high: "Высокий" };
+        return { className: styles[priority], label: labels[priority] };
+    };
+
+    // хелпер для красивого форматирования даты дедлайна
+    const formatDate = (dateString?: string) => {
+        if (!dateString) return null;
+        const date = new Date(dateString);
+        if (isNaN(date.getTime())) return null;
+
+        return date.toLocaleDateString("ru-RU", {
+            day: "numeric",
+            month: "short",
+        });
+    };
+
+    const priorityInfo = getPriorityStyles(task.priority);
+    const formattedDate = formatDate(task.dueDate);
+
     return (
         <Draggable draggableId={task.id} index={index}>
             {(provided, snapshot) => (
@@ -30,14 +62,15 @@ export const TaskCard: React.FC<TaskCardProps> = ({ task, index }) => {
                             : ""
                     }`}
                 >
-                    {/* Шапка карточки */}
-                    <div className="flex items-start justify-between gap-2">
-                        <h4
-                            className={`font-semibold text-sm sm:text-base leading-snug break-words ${darkMode ? "text-gray-100" : "text-gray-800"}`}
+                    {/* верхняя строка: приоритет + иконка перетаскивания */}
+                    <div className="flex items-center justify-between gap-2">
+                        <span
+                            className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${priorityInfo.className}`}
                         >
-                            {task.title}
-                        </h4>
-                        <div className="hidden lg:block text-gray-400 cursor-grab active:cursor-grabbing hover:text-gray-600 transition-colors pt-0.5">
+                            {priorityInfo.label}
+                        </span>
+
+                        <div className="hidden lg:block text-gray-400 cursor-grab active:cursor-grabbing hover:text-gray-600 transition-colors">
                             <svg
                                 className="w-4 h-4"
                                 fill="currentColor"
@@ -48,7 +81,16 @@ export const TaskCard: React.FC<TaskCardProps> = ({ task, index }) => {
                         </div>
                     </div>
 
-                    {/* Описание */}
+                    {/* заголовок задачи */}
+                    <div className="flex items-start justify-between gap-2">
+                        <h4
+                            className={`font-semibold text-sm sm:text-base leading-snug break-words ${darkMode ? "text-gray-100" : "text-gray-800"}`}
+                        >
+                            {task.title}
+                        </h4>
+                    </div>
+
+                    {/* описание */}
                     {task.description && (
                         <p
                             className={`text-xs sm:text-sm leading-relaxed line-clamp-3 break-words ${darkMode ? "text-gray-400" : "text-gray-500"}`}
@@ -57,6 +99,33 @@ export const TaskCard: React.FC<TaskCardProps> = ({ task, index }) => {
                         </p>
                     )}
 
+                    {/* дедлайн: выводим блок с иконкой если дата существует */}
+                    {formattedDate && (
+                        <div
+                            className={`flex items-center gap-1.5 text-xs font-medium w-fit px-2 py-1 rounded-lg ${
+                                darkMode
+                                    ? "bg-gray-900/40 text-gray-400"
+                                    : "bg-gray-50 text-gray-500"
+                            }`}
+                        >
+                            <svg
+                                className="w-3.5 h-3.5 shrink-0"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                strokeWidth={2}
+                                stroke="currentColor"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                                />
+                            </svg>
+                            <span>до {formattedDate}</span>
+                        </div>
+                    )}
+
+                    {/* нижняя линия разметки и кнопки действий */}
                     <div
                         className={`mt-1 pt-3 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${darkMode ? "border-gray-800/60" : "border-gray-100"}`}
                     >

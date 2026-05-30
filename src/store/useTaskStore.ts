@@ -1,40 +1,34 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
+export type TaskPriority = "low" | "medium" | "high";
+
 export interface Task {
     id: string;
     title: string;
     description: string;
     status: "todo" | "in-progress" | "done";
+    priority: TaskPriority;
+    dueDate?: string;
 }
 
 interface TaskState {
     tasks: Task[];
     darkMode: boolean;
     toggleDarkMode: () => void;
-    addTask: (title: string, description: string) => void;
+    addTask: (title: string, description: string, priority: TaskPriority, dueDate?: string) => void;
     deleteTask: (id: string) => void;
-    updateTaskStatus: (
-        id: string,
-        status: "todo" | "in-progress" | "done",
-    ) => void;
+    updateTaskStatus: (id: string, status: "todo" | "in-progress" | "done",) => void;
 }
 
 export const useTaskStore = create<TaskState>()(
   persist(
     (set) => ({
-      tasks: [
-        {
-          id: "1",
-          title: "Zustand",
-          description: "базовый концепт стейт-менеджмента",
-          status: "in-progress",
-        },
-      ],
+      tasks: [],
       darkMode: false,
       toggleDarkMode: () => set((state) => ({ darkMode: !state.darkMode })),
 
-      addTask: (title, description) =>
+      addTask: (title, description, priority, dueDate) =>
         set((state) => ({
           tasks: [
             ...state.tasks,
@@ -43,6 +37,8 @@ export const useTaskStore = create<TaskState>()(
               title,
               description,
               status: "todo",
+              priority,
+              dueDate: dueDate || undefined,
             },
           ],
         })),
