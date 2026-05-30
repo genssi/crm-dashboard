@@ -1,73 +1,67 @@
-# React + TypeScript + Vite
+# CoreCRM — Enterprise Kanban Board 🚀
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Интерактивная b2b-система управления задачами и спринтами для команд разработки. Проект спроектирован с упором на чистую архитектуру, декомпозицию компонентов и строгое соблюдение принципов Separation of Concerns (Разделение ответственности).
 
-Currently, two official plugins are available:
+🔗 **Живая ссылка на проект:** [https://crm-dashboard-mu-nine.vercel.app/](https://crm-dashboard-mu-nine.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🛠 Технологический стек
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **Frontend:** React 18, TypeScript
+* **State Management:** Zustand (централизованное управление задачами и темами оформления)
+* **Drag and Drop:** `@hello-pangea/dnd` (надежный форк красивого drag-and-drop с поддержкой доступности)
+* **Стилизация:** Tailwind CSS (полная кастомизация, адаптивная верстка)
+* **Сборщик:** Vite (молниеносная сборка и HMR)
+* **Деплой:** Vercel
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🏗 Архитектурные особенности и паттерны
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+В ходе разработки проект прошел глубокий рефакторинг, избавивший кодовую базу от паттерна *God Component (Божественный компонент)*. Интерфейс разделен на изолированные, слабосвязанные модули:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+* `BoardMetrics.tsx` — изолированный виджет аналитики. Рассчитывает прогресс выполнения спринта, высчитывает критические задачи и метрики в реальном времени.
+* `TaskForm.tsx` — инкапсулированная форма создания задач. Управляет собственным локальным стейтом, обрабатывает автоматические фокусы через `useRef` и клавиатурные события (`Escape`).
+* `BoardFooter.tsx` — системный b2b-футер. Интегрирует модальные окна технической документации (микросервисная инфраструктура, SLA, спецификация CoreCRM REST API).
+* `Board.tsx` — чистый оркестратор верхнего уровня, координирующий состояние сетки колонок и drag-and-drop сессий.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## ⚡ Ключевой функционал
+
+1. **Drag-and-Drop Сессии:** Плавное перемещение задач между этапами «Нужно сделать», «В работе» и «Готово» с мгновенной синхронизацией стейта.
+2. **Аналитическая Панель:** Автоматический расчет KPI спринта (процент выполнения, подсчет высокоприоритетных задач).
+3. **Enterprise Документация:** Встроенные интерактивные разделы для симуляции реального b2b-окружения (протоколы безопасности, тестовые cURL-запросы для API).
+4. **Адаптивность 360°:** Полноценная мобильная версия с удобным переключением колонок через табы и оптимизированной тач-доступностью.
+5. **Dark Mode:** Сквозная темная и светлая темы оформления, интегрированные через глобальный стейт Zustand.
+
+---
+
+## 🚀 Локальное развертывание
+
+1. Клонируйте репозиторий:
+```bash
+   git clone [https://github.com/genssi/crm-dashboard](https://github.com/genssi/crm-dashboard)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Перейдите в папку проекта:
+```bash
+   cd crm-dashboard
 ```
+
+3. Установите зависимости:
+```bash
+   npm install
+```
+
+4. Запустите сервер для разработки:
+```bash
+   npm run dev
+```
+
+---
+
+Разработано с фокусом на масштабируемость и стандарты коммерческого кода.
+
+---
