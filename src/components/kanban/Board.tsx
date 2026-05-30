@@ -153,10 +153,11 @@ export const Board: React.FC = () => {
 
                         {/* Блок параметров: Приоритет и Дедлайн */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            
                             {/* Выбор приоритета */}
                             <div className="flex flex-col gap-1.5">
-                                <label className={`text-[10px] sm:text-xs font-semibold uppercase tracking-wider ${darkMode ? "text-gray-500" : "text-gray-400"}`}>
+                                <label
+                                    className={`text-[10px] sm:text-xs font-semibold uppercase tracking-wider ${darkMode ? "text-gray-500" : "text-gray-400"}`}
+                                >
                                     Приоритет
                                 </label>
                                 <div className="flex gap-2">
@@ -166,7 +167,9 @@ export const Board: React.FC = () => {
                                         className={`flex-1 py-2 text-xs font-bold rounded-xl border transition-all ${
                                             priority === "low"
                                                 ? "bg-emerald-500/10 border-emerald-500 text-emerald-500 font-extrabold ring-1 ring-emerald-500/30"
-                                                : (darkMode ? "border-gray-800 text-gray-400 bg-gray-900/30 hover:border-gray-700" : "border-gray-200 text-gray-500 bg-gray-50 hover:bg-gray-100")
+                                                : darkMode
+                                                  ? "border-gray-800 text-gray-400 bg-gray-900/30 hover:border-gray-700"
+                                                  : "border-gray-200 text-gray-500 bg-gray-50 hover:bg-gray-100"
                                         }`}
                                     >
                                         Низкий
@@ -177,7 +180,9 @@ export const Board: React.FC = () => {
                                         className={`flex-1 py-2 text-xs font-bold rounded-xl border transition-all ${
                                             priority === "medium"
                                                 ? "bg-amber-500/10 border-amber-500 text-amber-500 font-extrabold ring-1 ring-amber-500/30"
-                                                : (darkMode ? "border-gray-800 text-gray-400 bg-gray-900/30 hover:border-gray-700" : "border-gray-200 text-gray-500 bg-gray-50 hover:bg-gray-100")
+                                                : darkMode
+                                                  ? "border-gray-800 text-gray-400 bg-gray-900/30 hover:border-gray-700"
+                                                  : "border-gray-200 text-gray-500 bg-gray-50 hover:bg-gray-100"
                                         }`}
                                     >
                                         Средний
@@ -188,7 +193,9 @@ export const Board: React.FC = () => {
                                         className={`flex-1 py-2 text-xs font-bold rounded-xl border transition-all ${
                                             priority === "high"
                                                 ? "bg-red-500/10 border-red-500 text-red-500 font-extrabold ring-1 ring-red-500/30"
-                                                : (darkMode ? "border-gray-800 text-gray-400 bg-gray-900/30 hover:border-gray-700" : "border-gray-200 text-gray-500 bg-gray-50 hover:bg-gray-100")
+                                                : darkMode
+                                                  ? "border-gray-800 text-gray-400 bg-gray-900/30 hover:border-gray-700"
+                                                  : "border-gray-200 text-gray-500 bg-gray-50 hover:bg-gray-100"
                                         }`}
                                     >
                                         Высокий
@@ -198,7 +205,9 @@ export const Board: React.FC = () => {
 
                             {/* Выбор дедлайна */}
                             <div className="flex flex-col gap-1.5">
-                                <label className={`text-[10px] sm:text-xs font-semibold uppercase tracking-wider ${darkMode ? "text-gray-500" : "text-gray-400"}`}>
+                                <label
+                                    className={`text-[10px] sm:text-xs font-semibold uppercase tracking-wider ${darkMode ? "text-gray-500" : "text-gray-400"}`}
+                                >
                                     Дедлайн
                                 </label>
                                 <input
@@ -210,7 +219,11 @@ export const Board: React.FC = () => {
                                             ? "bg-[#0b0f19] border-gray-800 text-gray-100"
                                             : "bg-white border-gray-200 text-gray-900"
                                     }`}
-                                    style={{ colorScheme: darkMode ? 'dark' : 'light' }}
+                                    style={{
+                                        colorScheme: darkMode
+                                            ? "dark"
+                                            : "light",
+                                    }}
                                 />
                             </div>
                         </div>
@@ -281,7 +294,7 @@ export const Board: React.FC = () => {
                 </div>
 
                 {/* Сетка колонок */}
-                <div className="flex flex-col md:flex-row gap-5 items-start overflow-x-auto pb-4">
+                <div className="flex flex-col md:flex-row gap-5 items-start w-full overflow-x-auto pb-4 scrollbar-thin">
                     <div
                         className={`w-full md:w-auto md:flex-1 md:block ${activeTab === "todo" ? "block" : "hidden"}`}
                     >
