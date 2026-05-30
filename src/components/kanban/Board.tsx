@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Column } from "./Column";
 import { useTaskStore } from "../../store/useTaskStore";
 import type { TaskPriority } from "../../store/useTaskStore";
@@ -17,10 +17,33 @@ export const Board: React.FC = () => {
     const [priority, setPriority] = useState<TaskPriority>("medium");
     const [dueDate, setDueDate] = useState("");
 
+    const titleRef = useRef<HTMLInputElement>(null);
+
     // Табы включаются только на экранах меньше md (768px)
     const [activeTab, setActiveTab] = useState<"todo" | "in-progress" | "done">(
         "todo",
     );
+
+    //Автофокус при открытии формы
+    useEffect(() => {
+        if (isOpen) {
+            setTimeout(() => {
+                titleRef.current?.focus();
+            }, 50);
+        }
+    }, [isOpen]);
+
+    //Закрытие формы по нажатию на клавишу escape
+    useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape" && isOpen) {
+                setIsOpen(false);
+            }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [isOpen]);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -104,11 +127,18 @@ export const Board: React.FC = () => {
                                 : "bg-white border-gray-200"
                         }`}
                     >
-                        <h3
-                            className={`font-bold text-base sm:text-lg ${darkMode ? "text-gray-100" : "text-gray-800"}`}
-                        >
-                            Новая задача
-                        </h3>
+                        <div className="flex items-center justify-between">
+                            <h3
+                                className={`font-bold text-base sm:text-lg ${darkMode ? "text-gray-100" : "text-gray-800"}`}
+                            >
+                                Новая задача
+                            </h3>
+                            <span
+                                className={`text-[10px] px-2 py-0.5 rounded bg-gray-500/10 text-gray-400 font-medium hidden sm:inline`}
+                            >
+                                Esc для отмены
+                            </span>
+                        </div>
 
                         {/* Поле: Название */}
                         <div className="flex flex-col gap-1.5">
@@ -118,6 +148,7 @@ export const Board: React.FC = () => {
                                 Название задачи *
                             </label>
                             <input
+                                ref={titleRef}
                                 type="text"
                                 value={title}
                                 onChange={(e) => setTitle(e.target.value)}

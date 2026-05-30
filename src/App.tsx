@@ -76,7 +76,7 @@ function App() {
                             }`}
                         >
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                                Production Ready
+                                Engine v1.1
                         </span>
                     </div>
                 </div>
