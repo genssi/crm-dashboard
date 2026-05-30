@@ -11,9 +11,7 @@ interface TaskCardProps {
 export const TaskCard: React.FC<TaskCardProps> = ({ task, index }) => {
     const deleteTask = useTaskStore((state) => state.deleteTask);
     const updateTaskStatus = useTaskStore((state) => state.updateTaskStatus);
-    const darkMode = useTaskStore((state) => state.darkMode); // Подключаем тему
-
-    const nextStatus = task.status === "todo" ? "in-progress" : "done";
+    const darkMode = useTaskStore((state) => state.darkMode);
 
     return (
         <Draggable draggableId={task.id} index={index}>
@@ -22,26 +20,24 @@ export const TaskCard: React.FC<TaskCardProps> = ({ task, index }) => {
                     ref={provided.innerRef}
                     {...provided.draggableProps}
                     {...provided.dragHandleProps}
-                    className={`group relative p-5 rounded-xl border shadow-sm hover:shadow-md transition-all duration-200 ease-in-out flex flex-col gap-3 selection:bg-transparent ${
+                    className={`group relative p-4 sm:p-5 rounded-xl border shadow-sm hover:shadow-md transition-all duration-200 flex flex-col gap-3 ${
                         darkMode
                             ? "bg-[#151f32] border-gray-800/80 text-gray-100"
                             : "bg-white border-gray-200/80 text-gray-900"
                     } ${
                         snapshot.isDragging
-                            ? darkMode
-                                ? "shadow-xl ring-2 ring-indigo-500/30 border-indigo-500 bg-indigo-950/20"
-                                : "shadow-xl ring-2 ring-indigo-500/30 border-indigo-500 bg-indigo-50/10"
+                            ? "shadow-xl ring-2 ring-indigo-500/30 border-indigo-500"
                             : ""
                     }`}
                 >
                     {/* Шапка карточки */}
                     <div className="flex items-start justify-between gap-2">
                         <h4
-                            className={`font-semibold text-base leading-snug break-words ${darkMode ? "text-gray-100" : "text-gray-800"}`}
+                            className={`font-semibold text-sm sm:text-base leading-snug break-words ${darkMode ? "text-gray-100" : "text-gray-800"}`}
                         >
                             {task.title}
                         </h4>
-                        <div className="text-gray-400 cursor-grab active:cursor-grabbing hover:text-gray-600 transition-colors pt-0.5">
+                        <div className="hidden lg:block text-gray-400 cursor-grab active:cursor-grabbing hover:text-gray-600 transition-colors pt-0.5">
                             <svg
                                 className="w-4 h-4"
                                 fill="currentColor"
@@ -55,57 +51,71 @@ export const TaskCard: React.FC<TaskCardProps> = ({ task, index }) => {
                     {/* Описание */}
                     {task.description && (
                         <p
-                            className={`text-sm leading-relaxed line-clamp-3 break-words ${darkMode ? "text-gray-400" : "text-gray-500"}`}
+                            className={`text-xs sm:text-sm leading-relaxed line-clamp-3 break-words ${darkMode ? "text-gray-400" : "text-gray-500"}`}
                         >
                             {task.description}
                         </p>
                     )}
 
-                    {/* Футер карточки */}
                     <div
-                        className={`mt-2 pt-3 border-t flex items-center justify-between min-h-8 ${darkMode ? "border-gray-800/60" : "border-gray-100"}`}
+                        className={`mt-1 pt-3 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${darkMode ? "border-gray-800/60" : "border-gray-100"}`}
                     >
-                        <span className="text-xs text-gray-400 font-medium">
-                            ID: {task.id.slice(0, 6)}...
+                        <span className="text-[10px] sm:text-xs text-gray-400 font-medium">
+                            ID: {task.id.slice(0, 6)}
                         </span>
 
-                        <div className="opacity-0 group-hover:opacity-100 flex items-center gap-2 transition-all duration-150">
+                        {/* Кнопки действий */}
+                        <div className="flex items-center justify-end gap-1 sm:gap-1.5 lg:opacity-0 lg:group-hover:opacity-100 transition-all duration-150">
+                            {/* Кнопка "Назад" */}
+                            {task.status !== "todo" && (
+                                <button
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        updateTaskStatus(
+                                            task.id,
+                                            task.status === "done"
+                                                ? "in-progress"
+                                                : "todo",
+                                        );
+                                    }}
+                                    className={`p-1.5 rounded-lg border text-xs font-medium transition-colors ${
+                                        darkMode
+                                            ? "border-gray-700 bg-gray-800 text-gray-300 hover:bg-gray-700"
+                                            : "border-gray-200 bg-gray-50 text-gray-600 hover:bg-gray-100"
+                                    }`}
+                                >
+                                    ←
+                                </button>
+                            )}
+
                             {/* Кнопка удаления */}
                             <button
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     deleteTask(task.id);
                                 }}
-                                className={`flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition-all duration-150 ${
+                                className={`flex items-center gap-1 text-[11px] sm:text-xs font-semibold px-2 py-1.5 rounded-lg whitespace-nowrap transition-all ${
                                     darkMode
                                         ? "text-red-400 bg-red-950/20 hover:bg-red-900/30"
                                         : "text-red-600 bg-red-50 hover:bg-red-100"
                                 }`}
                             >
-                                <svg
-                                    className="w-3.5 h-3.5"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={2}
-                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                                    />
-                                </svg>
                                 Удалить
                             </button>
 
-                            {/* Кнопка смены статуса */}
+                            {/* Кнопка "Вперед" */}
                             {task.status !== "done" && (
                                 <button
                                     onClick={(e) => {
                                         e.stopPropagation();
-                                        updateTaskStatus(task.id, nextStatus);
+                                        updateTaskStatus(
+                                            task.id,
+                                            task.status === "todo"
+                                                ? "in-progress"
+                                                : "done",
+                                        );
                                     }}
-                                    className={`text-xs font-semibold px-2.5 py-1.5 rounded-lg transition-all duration-150 ${
+                                    className={`text-[11px] sm:text-xs font-semibold px-2 sm:px-2.5 py-1.5 rounded-lg whitespace-nowrap transition-all ${
                                         darkMode
                                             ? "text-indigo-400 bg-indigo-950/20 hover:bg-indigo-900/30"
                                             : "text-indigo-600 bg-indigo-50 hover:bg-indigo-100"

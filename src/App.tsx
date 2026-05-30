@@ -17,20 +17,19 @@ function App() {
                         : "bg-white border-gray-200/80"
                 }`}
             >
-                <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-black text-sm shadow-md shadow-indigo-500/20">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-8 h-8 shrink-0 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-black text-sm shadow-md shadow-indigo-500/20">
                             C
                         </div>
                         <span
-                            className={`font-bold tracking-tight text-base ${darkMode ? "text-white" : "text-gray-900"}`}
+                            className={`font-bold tracking-tight text-sm sm:text-base truncate ${darkMode ? "text-white" : "text-gray-900"}`}
                         >
-                            CoreCRM System
+                            CoreCRM
                         </span>
                     </div>
 
-                    <div className="flex items-center gap-4">
-                        {/* Кнопка Луны / Солнца */}
+                    <div className="flex items-center gap-2 sm:gap-4 shrink-0">
                         <button
                             onClick={toggleDarkMode}
                             className={`p-2 rounded-xl transition-colors ${
@@ -69,22 +68,21 @@ function App() {
                                 </svg>
                             )}
                         </button>
-
                         <span
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${
+                            className={`inline-flex items-center gap-1.5 px-2 py-2 sm:px-2.5 sm:py-1 rounded-full text-xs font-semibold border ${
                                 darkMode
                                     ? "bg-emerald-950/30 text-emerald-400 border-emerald-800/50"
                                     : "bg-emerald-50 text-emerald-700 border-emerald-200"
                             }`}
                         >
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                            Production Ready
+                                Production Ready
                         </span>
                     </div>
                 </div>
             </header>
 
-            <main className="max-w-7xl mx-auto px-6 py-10">
+            <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
                 <Board />
             </main>
         </div>

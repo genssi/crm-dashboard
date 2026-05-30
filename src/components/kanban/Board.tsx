@@ -13,6 +13,11 @@ export const Board: React.FC = () => {
     const [description, setDescription] = useState("");
     const [isOpen, setIsOpen] = useState(false);
 
+    // Табы включаются только на экранах меньше md (768px)
+    const [activeTab, setActiveTab] = useState<"todo" | "in-progress" | "done">(
+        "todo",
+    );
+
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         if (!title.trim()) return;
@@ -23,14 +28,9 @@ export const Board: React.FC = () => {
         setIsOpen(false);
     };
 
-    // Главный обработчик завершения перетаскивания
     const handleDragEnd = (result: DropResult) => {
         const { destination, source, draggableId } = result;
-
-        // Если пользователь бросил карточку мимо какой-либо колонки — ничего не делаем
         if (!destination) return;
-
-        // Если пользователь перетащил карточку в ту же самую позицию, где она и была — игнорируем
         if (
             destination.droppableId === source.droppableId &&
             destination.index === source.index
@@ -46,21 +46,21 @@ export const Board: React.FC = () => {
 
     return (
         <DragDropContext onDragEnd={handleDragEnd}>
-            <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-6">
                 {/* Панель управления доской */}
-                <div className="flex items-center justify-between border-b border-gray-200 pb-5">
-                    <div>
+                <div
+                    className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-5 transition-colors duration-200 ${
+                        darkMode ? "border-gray-800" : "border-gray-200"
+                    }`}
+                >
+                    <div className="min-w-0">
                         <h2
-                            className={`text-xl font-bold tracking-tight transition-colors duration-200 ${
-                                darkMode ? "text-white" : "text-gray-900"
-                            }`}
+                            className={`text-lg sm:text-xl font-bold tracking-tight transition-colors duration-200 ${darkMode ? "text-white" : "text-gray-900"}`}
                         >
                             Рабочее пространство
                         </h2>
                         <p
-                            className={`text-sm mt-1 transition-colors duration-200 ${
-                                darkMode ? "text-gray-400" : "text-gray-500"
-                            }`}
+                            className={`text-xs sm:text-sm mt-1 transition-colors duration-200 ${darkMode ? "text-gray-400" : "text-gray-500"}`}
                         >
                             Управляйте коммерческими задачами и проектами в
                             реальном времени
@@ -69,7 +69,7 @@ export const Board: React.FC = () => {
 
                     <button
                         onClick={() => setIsOpen(!isOpen)}
-                        className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl font-medium text-sm transition-all duration-150 shadow-sm hover:shadow active:scale-95"
+                        className="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl font-medium text-sm transition-all duration-150 shadow-sm hover:shadow shrink-0 active:scale-95 w-full sm:w-auto"
                     >
                         <svg
                             className="w-4 h-4"
@@ -92,21 +92,21 @@ export const Board: React.FC = () => {
                 {isOpen && (
                     <form
                         onSubmit={handleSubmit}
-                        className={`border p-6 rounded-2xl shadow-sm flex flex-col gap-4 max-w-xl transition-all duration-200 ${
+                        className={`border p-5 sm:p-6 rounded-2xl shadow-sm flex flex-col gap-4 w-full max-w-xl mx-auto transition-all duration-200 ${
                             darkMode
                                 ? "bg-[#111c2e] border-gray-800"
                                 : "bg-white border-gray-200"
                         }`}
                     >
                         <h3
-                            className={`font-bold text-lg ${darkMode ? "text-gray-100" : "text-gray-800"}`}
+                            className={`font-bold text-base sm:text-lg ${darkMode ? "text-gray-100" : "text-gray-800"}`}
                         >
                             Новая задача
                         </h3>
 
                         <div className="flex flex-col gap-1.5">
                             <label
-                                className={`text-xs font-semibold uppercase tracking-wider ${darkMode ? "text-gray-500" : "text-gray-400"}`}
+                                className={`text-[10px] sm:text-xs font-semibold uppercase tracking-wider ${darkMode ? "text-gray-500" : "text-gray-400"}`}
                             >
                                 Название задачи *
                             </label>
@@ -115,7 +115,7 @@ export const Board: React.FC = () => {
                                 value={title}
                                 onChange={(e) => setTitle(e.target.value)}
                                 placeholder="Например: Оптимизировать SQL-запросы"
-                                className={`w-full px-4 py-2.5 border rounded-xl text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 ${
+                                className={`w-full px-4 py-2.5 border rounded-xl text-xs sm:text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 ${
                                     darkMode
                                         ? "bg-[#0b0f19] border-gray-800 text-gray-100"
                                         : "bg-white border-gray-200 text-gray-900"
@@ -126,7 +126,7 @@ export const Board: React.FC = () => {
 
                         <div className="flex flex-col gap-1.5">
                             <label
-                                className={`text-xs font-semibold uppercase tracking-wider ${darkMode ? "text-gray-500" : "text-gray-400"}`}
+                                className={`text-[10px] sm:text-xs font-semibold uppercase tracking-wider ${darkMode ? "text-gray-500" : "text-gray-400"}`}
                             >
                                 Описание
                             </label>
@@ -135,7 +135,7 @@ export const Board: React.FC = () => {
                                 onChange={(e) => setDescription(e.target.value)}
                                 placeholder="Добавьте контекст или технические детали..."
                                 rows={3}
-                                className={`w-full px-4 py-2.5 border rounded-xl text-sm transition-colors resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 ${
+                                className={`w-full px-4 py-2.5 border rounded-xl text-xs sm:text-sm transition-colors resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 ${
                                     darkMode
                                         ? "bg-[#0b0f19] border-gray-800 text-gray-100"
                                         : "bg-white border-gray-200 text-gray-900"
@@ -147,29 +147,79 @@ export const Board: React.FC = () => {
                             <button
                                 type="button"
                                 onClick={() => setIsOpen(false)}
-                                className={`px-4 py-2 text-sm font-medium rounded-xl transition-colors ${
-                                    darkMode
-                                        ? "text-gray-400 hover:text-gray-300"
-                                        : "text-gray-500 hover:text-gray-700"
-                                }`}
+                                className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-xl transition-colors ${darkMode ? "text-gray-400" : "text-gray-500"}`}
                             >
                                 Отмена
                             </button>
                             <button
                                 type="submit"
-                                className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl font-medium text-sm transition-colors shadow-sm"
+                                className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl font-medium text-xs sm:text-sm transition-colors shadow-sm"
                             >
                                 Добавить на доску
                             </button>
                         </div>
                     </form>
                 )}
-
-                {/* Сетка колонок */}
-                <div className="flex flex-col md:flex-row gap-6 items-start overflow-x-auto pb-4">
-                    <Column title="Нужно сделать" status="todo" />
-                    <Column title="В работе" status="in-progress" />
-                    <Column title="Готово" status="done" />
+                <div
+                    className={`flex md:hidden p-1 rounded-xl border transition-colors duration-200 ${
+                        darkMode
+                            ? "bg-[#111c2e]/60 border-gray-800"
+                            : "bg-gray-100 border-gray-200"
+                    }`}
+                >
+                    <button
+                        onClick={() => setActiveTab("todo")}
+                        className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
+                            activeTab === "todo"
+                                ? "bg-indigo-600 text-white shadow"
+                                : darkMode
+                                  ? "text-gray-400"
+                                  : "text-gray-600"
+                        }`}
+                    >
+                        Сделать
+                    </button>
+                    <button
+                        onClick={() => setActiveTab("in-progress")}
+                        className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
+                            activeTab === "in-progress"
+                                ? "bg-amber-500 text-white shadow"
+                                : darkMode
+                                  ? "text-gray-400"
+                                  : "text-gray-600"
+                        }`}
+                    >
+                        В работе
+                    </button>
+                    <button
+                        onClick={() => setActiveTab("done")}
+                        className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
+                            activeTab === "done"
+                                ? "bg-emerald-600 text-white shadow"
+                                : darkMode
+                                  ? "text-gray-400"
+                                  : "text-gray-600"
+                        }`}
+                    >
+                        Готово
+                    </button>
+                </div>
+                <div className="flex flex-col md:flex-row gap-5 items-start overflow-x-auto pb-4">
+                    <div
+                        className={`w-full md:w-auto md:flex-1 md:block ${activeTab === "todo" ? "block" : "hidden"}`}
+                    >
+                        <Column title="Нужно сделать" status="todo" />
+                    </div>
+                    <div
+                        className={`w-full md:w-auto md:flex-1 md:block ${activeTab === "in-progress" ? "block" : "hidden"}`}
+                    >
+                        <Column title="В работе" status="in-progress" />
+                    </div>
+                    <div
+                        className={`w-full md:w-auto md:flex-1 md:block ${activeTab === "done" ? "block" : "hidden"}`}
+                    >
+                        <Column title="Готово" status="done" />
+                    </div>
                 </div>
             </div>
         </DragDropContext>

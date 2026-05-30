@@ -26,7 +26,6 @@ export const Column: React.FC<ColumnProps> = ({ title, status }) => {
         },
     };
 
-    // стили для темной темы
     const darkStyles = {
         todo: { bg: "bg-[#121b2c]", badge: "bg-gray-800 text-gray-400" },
         "in-progress": {
@@ -42,19 +41,20 @@ export const Column: React.FC<ColumnProps> = ({ title, status }) => {
     const currentStyle = darkMode ? darkStyles[status] : lightStyles[status];
 
     return (
+        /* ИЗМЕНИЛ: min-h-[250px] для аккуратного вида на мобилках, и md:min-h-[550px] для десктопа */
         <div
-            className={`flex flex-col rounded-2xl p-4 border min-w-[300px] flex-1 min-h-[550px] transition-colors duration-200 ${currentStyle.bg} ${
+            className={`flex flex-col rounded-2xl p-4 border w-full md:min-w-[240px] md:flex-1 xl:min-w-[350px] xl:max-w-[350px] min-h-[250px] md:min-h-[550px] transition-all duration-200 ${currentStyle.bg} ${
                 darkMode ? "border-gray-800" : "border-gray-200/60"
             }`}
         >
             {/* Шапка колонки */}
-            <div className="flex items-center justify-between mb-4 px-1">
+            <div className="flex items-center justify-between mb-4 px-1 shrink-0">
                 <div className="flex items-center gap-2">
                     <span
                         className={`w-2.5 h-2.5 rounded-full ${status === "todo" ? "bg-gray-400" : status === "in-progress" ? "bg-amber-500" : "bg-emerald-500"}`}
                     />
                     <h3
-                        className={`font-bold text-base ${darkMode ? "text-gray-300" : "text-gray-700"}`}
+                        className={`font-bold text-sm sm:text-base tracking-tight truncate ${darkMode ? "text-gray-300" : "text-gray-700"}`}
                     >
                         {title}
                     </h3>
@@ -72,7 +72,7 @@ export const Column: React.FC<ColumnProps> = ({ title, status }) => {
                     <div
                         ref={provided.innerRef}
                         {...provided.droppableProps}
-                        className={`flex flex-col gap-3 overflow-y-auto max-h-[calc(100vh-280px)] pr-1 flex-1 rounded-xl transition-colors duration-200 pb-4 ${
+                        className={`flex flex-col gap-3 overflow-y-auto max-h-[calc(100vh-320px)] md:max-h-[calc(100vh-280px)] pr-1 flex-1 rounded-xl transition-all duration-200 pb-4 min-h-[120px] ${
                             snapshot.isDraggingOver
                                 ? darkMode
                                     ? "bg-indigo-500/5 border-2 border-dashed border-indigo-500/20 p-2"
@@ -82,7 +82,7 @@ export const Column: React.FC<ColumnProps> = ({ title, status }) => {
                     >
                         {tasks.length === 0 ? (
                             <div
-                                className={`flex flex-col items-center justify-center py-12 px-4 border-2 border-dashed rounded-xl my-auto transition-colors duration-200 ${
+                                className={`flex flex-col items-center justify-center h-28 border-2 border-dashed rounded-xl transition-colors duration-200 shrink-0 ${
                                     darkMode
                                         ? "border-gray-800 bg-[#162235]/30"
                                         : "border-gray-200/60 bg-white/50"
